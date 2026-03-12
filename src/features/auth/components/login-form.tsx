@@ -77,8 +77,8 @@ export function LoginForm() {
   return (
     <form className="space-y-5 rounded-[1.75rem] border border-black/10 bg-white p-6" onSubmit={handleSubmit}>
       <div className="rounded-[1.5rem] border border-[#edd8cf] bg-[#fff7f1] p-4">
-        <p className="font-body text-sm font-semibold text-ink">30 秒完成登录，接着进入资料问答。</p>
-        <p className="mt-2 font-body text-sm leading-6 text-black/60">
+        <p className="font-body text-sm font-semibold text-ink">输入手机号即可开始。</p>
+        <p className="mt-1 font-body text-sm leading-6 text-black/60">
           我们只会用手机号确认你的登录身份，不会公开展示。
         </p>
       </div>
@@ -114,20 +114,6 @@ export function LoginForm() {
         >
           {isSendingCode ? "发送中..." : "获取验证码"}
         </button>
-      </div>
-      <div className="grid gap-3 rounded-[1.5rem] border border-black/10 bg-[#fffaf5] p-4 font-body text-sm text-black/60 sm:grid-cols-3">
-        <div>
-          <p className="font-semibold text-ink">第 1 步</p>
-          <p className="mt-1 leading-6">登录</p>
-        </div>
-        <div>
-          <p className="font-semibold text-ink">第 2 步</p>
-          <p className="mt-1 leading-6">完成资料问答</p>
-        </div>
-        <div>
-          <p className="font-semibold text-ink">第 3 步</p>
-          <p className="mt-1 leading-6">开始今日推荐</p>
-        </div>
       </div>
       <p className="rounded-2xl bg-[#f8efe8] px-4 py-3 font-body text-sm text-ember">{message}</p>
       <button

@@ -12,8 +12,8 @@ const config: Config = {
         pine: "#29453d"
       },
       fontFamily: {
-        display: ["'Cormorant Garamond'", "serif"],
-        body: ["'Manrope'", "sans-serif"]
+        display: ["'Cormorant Garamond'", "'Noto Serif SC'", "serif"],
+        body: ["'Manrope'", "'Noto Sans SC'", "sans-serif"]
       },
       boxShadow: {
         panel: "0 18px 60px rgba(17, 17, 17, 0.08)"

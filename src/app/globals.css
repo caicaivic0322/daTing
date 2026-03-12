@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -8,6 +8,11 @@
   color-scheme: light;
   --page-grain:
     radial-gradient(circle at 1px 1px, rgba(17, 17, 17, 0.045) 1px, transparent 0);
+  --paper: #f6f1ea;
+  --paper-soft: #efe8df;
+  --ink-soft: #231f1b;
+  --accent: #9e5f44;
+  --line: rgba(88, 66, 51, 0.12);
 }
 
 * {
@@ -21,11 +26,13 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(217, 184, 170, 0.45), transparent 28%),
-    radial-gradient(circle at right center, rgba(41, 69, 61, 0.12), transparent 24%),
-    linear-gradient(180deg, #fdf8f2 0%, #f4ede5 52%, #efe5da 100%);
-  color: #111111;
+    radial-gradient(circle at top left, rgba(196, 161, 138, 0.28), transparent 28%),
+    radial-gradient(circle at right center, rgba(125, 112, 97, 0.1), transparent 24%),
+    linear-gradient(180deg, #f6f1ea 0%, #eee6dc 52%, #e8ddd1 100%);
+  color: var(--ink-soft);
   position: relative;
+  font-feature-settings: "kern" 1;
+  text-rendering: optimizeLegibility;
 }
 
 body::before {

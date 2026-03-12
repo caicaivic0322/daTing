@@ -41,7 +41,7 @@ describe("LoginForm", () => {
 
     render(<LoginForm />);
 
-    expect(screen.getByText("30 秒完成登录，接着进入资料问答。")).toBeInTheDocument();
+    expect(screen.getByText("输入手机号即可开始。")).toBeInTheDocument();
     expect(screen.getByText("我们只会用手机号确认你的登录身份，不会公开展示。"))
       .toBeInTheDocument();
 
