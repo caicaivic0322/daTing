@@ -1,0 +1,46 @@
+# dependencies
+node_modules/
+
+# next
+.next/
+out/
+
+# env
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# system
+.DS_Store
+
+# editor / local tooling
+.agent/
+.agents/
+.claude/
+.codebuddy/
+.continue/
+.deepvcode/
+.factory/
+.junie/
+.trae/
+.windsurf/
+
+# coverage / test output
+coverage/
+
+# misc
+*.tsbuildinfo
+
+# local planning artifacts
+findings.md
+progress.md
+task_plan.md
+skills/

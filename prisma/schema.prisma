@@ -1,0 +1,151 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AuthStatus {
+  pending
+  verified
+}
+
+enum Gender {
+  male
+  female
+}
+
+enum SwipeAction {
+  like
+  pass
+}
+
+enum MatchStatus {
+  active
+}
+
+model User {
+  id         String        @id @default(cuid())
+  phone      String        @unique
+  authStatus AuthStatus
+  createdAt  DateTime      @default(now())
+  profile    Profile?
+  preference Preference?
+  media      ProfileMedia[]
+  actorSwipes Swipe[]      @relation("actor_swipes")
+  targetSwipes Swipe[]     @relation("target_swipes")
+  userAMatches Match[]     @relation("match_user_a")
+  userBMatches Match[]     @relation("match_user_b")
+  matchReads  MatchReadState[]
+  messages   Message[]
+  dailyUsage DailyUsage[]
+}
+
+model Profile {
+  userId          String   @id
+  nickname        String
+  age             Int
+  gender          Gender
+  city            String
+  isShaanxiLocal  Boolean?
+  heightCm        Int?
+  occupation      String
+  education       String
+  maritalStatus   String?
+  bio             String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Preference {
+  userId           String @id
+  preferredMinAge  Int
+  preferredMaxAge  Int
+  preferredCity    String?
+  intent           String
+  user             User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model ProfileMedia {
+  id        String @id @default(cuid())
+  userId    String
+  url       String
+  sortOrder Int
+  user      User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, sortOrder])
+}
+
+model Swipe {
+  id           String      @id @default(cuid())
+  actorUserId  String
+  targetUserId String
+  action       SwipeAction
+  createdAt    DateTime    @default(now())
+  actorUser    User        @relation("actor_swipes", fields: [actorUserId], references: [id], onDelete: Cascade)
+  targetUser   User        @relation("target_swipes", fields: [targetUserId], references: [id], onDelete: Cascade)
+
+  @@index([actorUserId, createdAt])
+  @@index([targetUserId, createdAt])
+  @@index([actorUserId, targetUserId, action])
+}
+
+model Match {
+  id        String      @id @default(cuid())
+  userAId   String
+  userBId   String
+  matchedAt DateTime    @default(now())
+  status    MatchStatus
+  userA     User        @relation("match_user_a", fields: [userAId], references: [id], onDelete: Cascade)
+  userB     User        @relation("match_user_b", fields: [userBId], references: [id], onDelete: Cascade)
+  readStates MatchReadState[]
+  messages  Message[]
+
+  @@unique([userAId, userBId])
+  @@index([userAId, matchedAt])
+  @@index([userBId, matchedAt])
+}
+
+model MatchReadState {
+  id         String   @id @default(cuid())
+  matchId    String
+  userId     String
+  lastReadAt DateTime?
+  match      Match    @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([matchId, userId])
+  @@index([userId])
+}
+
+model Message {
+  id           String   @id @default(cuid())
+  matchId      String
+  senderUserId String
+  content      String
+  createdAt    DateTime @default(now())
+  match        Match     @relation(fields: [matchId], references: [id], onDelete: Cascade)
+  senderUser   User      @relation(fields: [senderUserId], references: [id], onDelete: Cascade)
+
+  @@index([matchId, createdAt])
+  @@index([senderUserId, createdAt])
+}
+
+model DailyUsage {
+  id           String   @id @default(cuid())
+  userId       String
+  usageDate    DateTime
+  browseCount  Int      @default(0)
+  messageCount Int      @default(0)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, usageDate])
+  @@index([usageDate])
+}
+
+model AuthCode {
+  phone     String   @id
+  code      String
+  expiresAt DateTime
+}
